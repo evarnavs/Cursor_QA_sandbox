@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="timer-card">
+        <header class="timer-header">
+          <h1>Pomodoro Timer</h1>
+          <p class="subtitle">Focus in short, powerful sprints.</p>
+        </header>
+
+        <nav class="mode-toggle" aria-label="Timer mode" role="tablist">
+          <button
+            class="mode-button active"
+            data-mode="pomodoro"
+            role="tab"
+            aria-selected="true"
+            tabindex="0"
+          >
+            Pomodoro
+          </button>
+          <button
+            class="mode-button"
+            data-mode="short"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Short Break
+          </button>
+          <button
+            class="mode-button"
+            data-mode="long"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Long Break
+          </button>
+        </nav>
+
+        <section class="time-display">
+          <span id="minutes">25</span>
+          <span class="separator">:</span>
+          <span id="seconds">00</span>
+        </section>
+
+        <section class="controls">
+          <button id="start-pause" class="primary">Start</button>
+          <button id="reset" class="ghost" disabled>Reset</button>
+        </section>
+
+        <section class="session-info">
+          <p id="session-label">Session 1 • Focus</p>
+        </section>
+
+        <section class="settings">
+          <details>
+            <summary>Quick settings</summary>
+            <div class="settings-grid">
+              <div>
+                <label for="pomodoro-length">Pomodoro (min)</label>
+                <input
+                  id="pomodoro-length"
+                  type="number"
+                  min="1"
+                  max="60"
+                  value="25"
+                />
+              </div>
+              <div>
+                <label for="short-length">Short break (min)</label>
+                <input
+                  id="short-length"
+                  type="number"
+                  min="1"
+                  max="30"
+                  value="5"
+                />
+              </div>
+              <div>
+                <label for="long-length">Long break (min)</label>
+                <input
+                  id="long-length"
+                  type="number"
+                  min="1"
+                  max="60"
+                  value="15"
+                />
+              </div>
+              <div>
+                <label for="sessions-per-long">Sessions per long break</label>
+                <input
+                  id="sessions-per-long"
+                  type="number"
+                  min="1"
+                  max="10"
+                  value="4"
+                />
+              </div>
+              <label class="checkbox-row">
+                <input id="auto-start" type="checkbox" checked />
+                <span>Auto-start next session</span>
+              </label>
+              <label class="checkbox-row">
+                <input id="sound-toggle" type="checkbox" checked />
+                <span>Play sound at end</span>
+              </label>
+            </div>
+          </details>
+        </section>
+
+        <footer class="footer">
+          <p>Keep the tab open for accurate timing.</p>
+        </footer>
+      </section>
+    </main>
+
+    <p id="sr-status" class="sr-only" aria-live="polite"></p>
+
+    <audio id="end-sound">
+      <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav" />
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
